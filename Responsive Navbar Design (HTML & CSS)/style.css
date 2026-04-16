@@ -1,0 +1,116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* 1. Use underscore to match your HTML class="main_box" */
+.main_box {
+    background: url(photo.jpg);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    width: 100%;
+}
+
+#check {
+    display: none;
+}
+
+/* 2. Sidebar styling with Glassmorphism */
+.sidebar_menu {
+    position: fixed;
+    left: -250px; /* Hidden state */
+    width: 250px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8); /* Dark background for better contrast */
+    backdrop-filter: blur(8px);
+    transition: all 0.4s ease;
+    z-index: 1000;
+}
+
+/* 3. Perfect Header Alignment (Logo + X button) */
+.sidebar_menu .logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 20px;
+}
+
+.sidebar_menu .logo a {
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn_two {
+    font-size: 22px;
+    cursor: pointer;
+    color: #bbb;
+}
+
+/* 4. Perfect Menu Alignment (Flexbox) */
+.sidebar_menu .menu ul li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+
+.sidebar_menu .menu ul li i {
+    padding-left: 20px;
+    width: 50px; /* Fixed width ensures all text starts at the same line */
+    color: white;
+    font-size: 18px;
+}
+
+.sidebar_menu .menu ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 18px 0;
+    width: 100%;
+    display: block;
+}
+
+.sidebar_menu .menu ul li:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 5. Fixed Social Media Placement */
+.social_media {
+    position: absolute;
+    bottom: 25px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social_media a {
+    color: white;
+    font-size: 20px;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.social_media a:hover {
+    opacity: 1;
+    transform: translateY(-3px);
+}
+
+/* 6. Toggle Logic */
+.btn_one {
+    position: absolute;
+    left: 25px;
+    top: 20px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#check:checked ~ .sidebar_menu {
+    left: 0;
+}
